@@ -1,5 +1,7 @@
 # GoofyBLEProvisioning
 
+[![DOI](https://zenodo.org/badge/1002563521.svg)](https://doi.org/10.5281/zenodo.17609146)
+
 **ESP32 Arduino Library for BLE Wi-Fi Provisioning, Sensor Reporting & Motor Control**
 
 An integrated library enabling seamless Wi-Fi credential provisioning over BLE, persistent storage in EEPROM, JSON-based sensor data reporting, and remote motor control on ESP32 platforms—without any web server or captive portal.
