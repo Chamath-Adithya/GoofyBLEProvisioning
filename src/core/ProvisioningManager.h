@@ -5,7 +5,7 @@
 #include <BLEServer.h>
 
 // Inherit from BLECharacteristicCallbacks to handle writes
-class ProvisioningManager : public BLECharacteristicCallbacks {
+class ProvisioningManager : public BLECharacteristicCallbacks, private BLEServerCallbacks {
 public:
     void init(bool enableMotorControl);
     void update();
@@ -16,6 +16,7 @@ public:
     void onWrite(BLECharacteristic* pCharacteristic) override;
 
 private:
+    void onDisconnect(BLEServer* disconnectedServer) override;
     void connectWiFi();
     void startBLEProvisioning();
     bool saveWiFiCredentials(const String& ssid, const String& pass);
@@ -23,13 +24,9 @@ private:
 
     bool storageReady = false;
     bool motorControlEnabled = false;
-    bool wifiConnected = false;
     bool bleProvisioningActive = false;
     std::atomic<bool> motorState{false};
 
-    class AdvertisingCallbacks : public BLEServerCallbacks {
-        void onDisconnect(BLEServer* server) override { server->startAdvertising(); }
-    } advertisingCallbacks;
 
     BLEServer* server = nullptr;
     BLECharacteristic* wifiChar = nullptr;
