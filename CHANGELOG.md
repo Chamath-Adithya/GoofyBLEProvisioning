@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check real DHT22 values and the default indicator status in the isolated BLE bench harness.
+
 - Keep motor output opt-in and drive the indicator LOW on BLE disconnect.
 - Resume advertising when the central disconnects and check live Wi-Fi status in the application loop.
 - Bound BLE writes and reject credential strings containing embedded NUL bytes.
