@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0-bench.1
 
 - Check real DHT22 values and the default indicator status in the isolated BLE bench harness.
 
