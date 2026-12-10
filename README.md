@@ -2,6 +2,14 @@
 
 An ESP32 Arduino bench library for receiving Wi-Fi setup data over BLE, reusing credentials after a restart, and sending BLE sensor notifications. The included example samples a DHT22 every five seconds.
 
+## What you can verify
+
+Hosted CI runs host regressions and compiles the DHT22 sketch for ESP32 and
+ESP32-C6. BLE writes, Wi-Fi association, reboot recovery and real sensor
+notifications still need a physical bench run. See the [changelog](CHANGELOG.md)
+for the unreleased changes and the [bench procedure](tests/hardware/README.md)
+for the test sequence.
+
 ## Install and run
 
 Install the ESP32 Arduino core, ArduinoJson, DHT sensor library, and Adafruit Unified Sensor. Install a ZIP of this checkout with Arduino IDE's **Add .ZIP Library** command. Open **File → Examples → GoofyBLEProvisioning → BLEWiFiProvisioning**.
