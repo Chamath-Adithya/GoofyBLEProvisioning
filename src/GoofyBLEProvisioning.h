@@ -3,7 +3,7 @@
 
 class GoofyBLEProvisioning {
 public:
-    void begin();
+    void begin(bool enableMotorControl = false);
     void loop();
     void sendBLE(const String& message);
     bool isMotorOn();

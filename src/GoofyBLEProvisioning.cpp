@@ -1,7 +1,7 @@
 #include "GoofyBLEProvisioning.h"
 
-void GoofyBLEProvisioning::begin() {
-    provisioningManager.init();
+void GoofyBLEProvisioning::begin(bool enableMotorControl) {
+    provisioningManager.init(enableMotorControl);
 }
 
 void GoofyBLEProvisioning::loop() {

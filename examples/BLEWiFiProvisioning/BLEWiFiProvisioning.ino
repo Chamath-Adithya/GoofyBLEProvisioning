@@ -2,7 +2,11 @@
 #include <DHT.h>
 #include <ArduinoJson.h>
 
-#define DHTPIN 27
+#if defined(CONFIG_IDF_TARGET_ESP32C6)
+constexpr int DHTPIN = 4;
+#else
+constexpr int DHTPIN = 27;
+#endif
 #define DHTTYPE DHT22
 
 GoofyBLEProvisioning provisioner;
