@@ -1,0 +1,24 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.2.0
+      - name: Install pinned ESP32 core and example dependencies
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.10
+          arduino-cli lib install 'ArduinoJson@6.21.5' 'Adafruit Unified Sensor@1.1.15' 'DHT sensor library@1.4.7'
+      - name: Host regressions
+        run: bash tests/run.sh "$HOME/Arduino/libraries/ArduinoJson/src"
+      - name: Compile DHT example on both boards
+        run: |
+          for board in esp32 esp32c6; do
+            arduino-cli compile --fqbn "esp32:esp32:$board:PartitionScheme=huge_app" --library "$PWD" examples/BLEWiFiProvisioning
+          done
