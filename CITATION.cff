@@ -1,10 +1,8 @@
 cff-version: "1.2.0"
 message: "If you use this software in a publication, please cite it using the metadata below."
-title: "GoofyBLEProvisioning: ESP32 BLE WiFi Provisioning Library"
-version: "v1.0.0"
-doi: "10.5281/zenodo.17609146"
+title: "GoofyBLEProvisioning: Isolated ESP32 BLE plaintext bench preview"
+version: "1.3.0-bench.1"
 url: "https://github.com/Chamath-Adithya/GoofyBLEProvisioning"
-date-released: "2025-11-14"
 
 authors:
   - given-names: "Senanayaka Appuhamilage Chamath Adithya Senanayaka"
@@ -13,9 +11,10 @@ authors:
     affiliation: "Independent Researcher"
 
 abstract: >
-  GoofyBLEProvisioning is an Arduino/ESP32 library that enables BLE-based WiFi provisioning, 
-  EEPROM storage of credentials, sensor data transmission, and motor control. It simplifies IoT 
-  device setup and management, allowing secure and efficient provisioning via BLE.
+  Experimental Arduino and ESP32 library preview for an isolated BLE bench.
+  Provisioning uses plaintext at the application level. Use disposable test
+  credentials. Host regressions and compilation checks do not establish
+  physical bench or production readiness.
 
 keywords:
   - "ESP32"
@@ -28,14 +27,3 @@ keywords:
   - "embedded systems"
 
 license: "MIT"
-
-bibtex:
-  entry:
-    - "@software{senanayaka2025goofybleprovisioning,
-         title = {GoofyBLEProvisioning: ESP32 BLE WiFi Provisioning Library},
-         author = {S.A.C.A.Senanayaka},
-         year = {2025},
-         version = {v1.0.0},
-         doi = {10.5281/zenodo.17609146},
-         url = {https://github.com/Chamath-Adithya/GoofyBLEProvisioning}
-       }"
