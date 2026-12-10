@@ -11,8 +11,10 @@
 void ProvisioningManager::init(bool enableMotorControl) {
     motorControlEnabled = enableMotorControl;
     storageReady = EEPROM.begin(EEPROM_SIZE);
-    pinMode(MOTOR_PIN, OUTPUT);
-    digitalWrite(MOTOR_PIN, LOW);
+    if (motorControlEnabled) {
+        pinMode(MOTOR_PIN, OUTPUT);
+        digitalWrite(MOTOR_PIN, LOW);
+    }
     if (storageReady) connectWiFi();
 }
 
@@ -39,6 +41,7 @@ void ProvisioningManager::connectWiFi() {
 void ProvisioningManager::startBLEProvisioning() {
     BLEDevice::init("ESP32_BLE_Provisioner");
     server = BLEDevice::createServer();
+    server->setCallbacks(&advertisingCallbacks);
     BLEService* service = server->createService(SERVICE_UUID);
 
     // WiFi credentials characteristic
@@ -56,7 +59,8 @@ void ProvisioningManager::startBLEProvisioning() {
     }
 
     service->start();
-    server->getAdvertising()->start();
+    server->getAdvertising()->addServiceUUID(SERVICE_UUID);
+    server->startAdvertising();
     bleProvisioningActive = true;
     Serial.println("📶 BLE Provisioning Mode Started");
 }
@@ -117,7 +121,7 @@ void ProvisioningManager::handleMotorCommand(const String& jsonStr) {
 }
 
 bool ProvisioningManager::isMotorOn() {
-    return motorState;
+    return motorState.load();
 }
 
 void ProvisioningManager::sendBLE(const String& message) {

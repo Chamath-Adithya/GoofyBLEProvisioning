@@ -1,5 +1,6 @@
 #pragma once
 #include <Arduino.h>
+#include <atomic>
 #include <BLECharacteristic.h>
 #include <BLEServer.h>
 
@@ -24,7 +25,11 @@ private:
     bool motorControlEnabled = false;
     bool wifiConnected = false;
     bool bleProvisioningActive = false;
-    bool motorState = false;
+    std::atomic<bool> motorState{false};
+
+    class AdvertisingCallbacks : public BLEServerCallbacks {
+        void onDisconnect(BLEServer* server) override { server->startAdvertising(); }
+    } advertisingCallbacks;
 
     BLEServer* server = nullptr;
     BLECharacteristic* wifiChar = nullptr;

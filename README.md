@@ -186,3 +186,7 @@ Feel free to fork and submit pull requests. For major changes, create an issue f
 ## 📄 License
 
 MIT © Chamath Adithya (SOLVEO)
+
+## Verification status
+
+The DHT example has been compiled for ESP32. See the [hardware checks](tests/hardware/README.md) for persistence, BLE reconnect, notifications and motor opt-in.
