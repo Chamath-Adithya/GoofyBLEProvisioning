@@ -34,6 +34,8 @@ An integrated library enabling seamless Wi-Fi credential provisioning over BLE, 
    - Easily extendable to add additional sensors (e.g., LDR, pressure).
 
 4. **BLE-Based Motor Control**
+   - Disabled by default. Use `begin(true)` only for an isolated bench demo with a safe load. BLE writes have no peer authentication.
+   - Use disposable Wi-Fi credentials. The current EEPROM layout supports SSIDs up to 31 bytes.
    - Control digital outputs with simple JSON
      ```json
      { "motor": "ON" }

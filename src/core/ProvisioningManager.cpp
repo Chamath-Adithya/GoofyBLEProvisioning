@@ -8,11 +8,12 @@
 #include <ArduinoJson.h>
 #include <BLEServer.h>
 
-void ProvisioningManager::init() {
-    EEPROM.begin(EEPROM_SIZE);
+void ProvisioningManager::init(bool enableMotorControl) {
+    motorControlEnabled = enableMotorControl;
+    storageReady = EEPROM.begin(EEPROM_SIZE);
     pinMode(MOTOR_PIN, OUTPUT);
     digitalWrite(MOTOR_PIN, LOW);
-    connectWiFi();
+    if (storageReady) connectWiFi();
 }
 
 void ProvisioningManager::update() {
@@ -49,8 +50,10 @@ void ProvisioningManager::startBLEProvisioning() {
     sensorChar->addDescriptor(new BLE2902());
 
     // Motor control characteristic
-    controlChar = service->createCharacteristic(CHAR_UUID_CONTROL, BLECharacteristic::PROPERTY_WRITE);
-    controlChar->setCallbacks(this);
+    if (motorControlEnabled) {
+        controlChar = service->createCharacteristic(CHAR_UUID_CONTROL, BLECharacteristic::PROPERTY_WRITE);
+        controlChar->setCallbacks(this);
+    }
 
     service->start();
     server->getAdvertising()->start();
@@ -63,23 +66,33 @@ void ProvisioningManager::onWrite(BLECharacteristic* pCharacteristic) {
     if (pCharacteristic == wifiChar) {
         DynamicJsonDocument doc(256);
         auto err = deserializeJson(doc, value);
-        if (!err) {
-            String ssid = doc["ssid"].as<String>();
-            String pass = doc["pass"].as<String>();
-            saveWiFiCredentials(ssid, pass);
-            Serial.println("💾 WiFi creds saved, restarting...");
-            ESP.restart();
+        if (err || !doc["ssid"].is<const char*>() || !doc["pass"].is<const char*>()) {
+            Serial.println("Invalid WiFi credential payload");
+            return;
         }
+        const String ssid = doc["ssid"].as<String>();
+        const String pass = doc["pass"].as<String>();
+        if (!saveWiFiCredentials(ssid, pass)) {
+            Serial.println("WiFi credentials could not be stored");
+            return;
+        }
+        Serial.println("WiFi credentials saved, restarting...");
+        ESP.restart();
     } else if (pCharacteristic == controlChar) {
         Serial.println("📥 Motor command: " + value);
         handleMotorCommand(value);
     }
 }
 
-void ProvisioningManager::saveWiFiCredentials(const String& ssid, const String& pass) {
-    EEPROM.writeString(0, ssid);
-    EEPROM.writeString(32, pass);
-    EEPROM.commit();
+bool ProvisioningManager::saveWiFiCredentials(const String& ssid, const String& pass) {
+    // Include the terminator before the legacy password offset.
+    if (!storageReady || ssid.isEmpty() || ssid.length() >= 32 || pass.length() > 64) {
+        return false;
+    }
+    uint8_t record[EEPROM_SIZE] = {};
+    memcpy(record, ssid.c_str(), ssid.length());
+    memcpy(record + 32, pass.c_str(), pass.length());
+    return EEPROM.writeBytes(0, record, sizeof(record)) == sizeof(record) && EEPROM.commit();
 }
 
 void ProvisioningManager::handleMotorCommand(const String& jsonStr) {

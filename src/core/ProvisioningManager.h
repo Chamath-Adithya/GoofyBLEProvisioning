@@ -6,7 +6,7 @@
 // Inherit from BLECharacteristicCallbacks to handle writes
 class ProvisioningManager : public BLECharacteristicCallbacks {
 public:
-    void init();
+    void init(bool enableMotorControl);
     void update();
     void sendBLE(const String& message);
     bool isMotorOn();
@@ -17,9 +17,11 @@ public:
 private:
     void connectWiFi();
     void startBLEProvisioning();
-    void saveWiFiCredentials(const String& ssid, const String& pass);
+    bool saveWiFiCredentials(const String& ssid, const String& pass);
     void handleMotorCommand(const String& jsonStr);
 
+    bool storageReady = false;
+    bool motorControlEnabled = false;
     bool wifiConnected = false;
     bool bleProvisioningActive = false;
     bool motorState = false;
